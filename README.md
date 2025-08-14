@@ -26,6 +26,7 @@ A Neovim plugin that bridges the gap between developer intent and implementation
 ### Prerequisites
 
 - Neovim >= 0.8
+- [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) with Python parser installed
 - [Ollama](https://ollama.ai) installed and running
 - `curl` command available
 
@@ -34,7 +35,15 @@ A Neovim plugin that bridges the gap between developer intent and implementation
 ```lua
 {
     'mzguntalan/vibe-level.nvim',
+    dependencies = {
+        'nvim-treesitter/nvim-treesitter',
+    },
     config = function()
+        -- Ensure Python parser is installed
+        require('nvim-treesitter.configs').setup({
+            ensure_installed = { "python" },
+        })
+        
         require('vibe-level').setup({
             ollama_url = "http://localhost:11434",
             model_name = "llama2"
@@ -48,6 +57,7 @@ A Neovim plugin that bridges the gap between developer intent and implementation
 ```lua
 use {
     'mzguntalan/vibe-level.nvim',
+    requires = {'nvim-treesitter/nvim-treesitter'},
     config = function()
         require('vibe-level').setup()
     end
